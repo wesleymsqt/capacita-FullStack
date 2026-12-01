@@ -28,14 +28,11 @@ Run the backend and frontend in separate terminals.
 
 ### 1. Configure the database
 
-Create a PostgreSQL database for the project, for example `sushi_db`. In the `backend` directory, create a `.env` file with your database connection string:
+Create a PostgreSQL database for the project, for example `sushi_db`. In the `backend` directory, copy `.env-example` to `.env` and replace the placeholder values with your PostgreSQL credentials:
 
-```env
-DATABASE_URL="postgresql://YOUR_USER:YOUR_PASSWORD@localhost:5432/sushi_db?schema=public"
-PORT=3000
+```powershell
+Copy-Item .env-example .env
 ```
-
-Replace `YOUR_USER` and `YOUR_PASSWORD` with your PostgreSQL credentials.
 
 ### 2. Install dependencies and set up the backend
 
