@@ -1,230 +1,127 @@
-# Instruções Básicas
+# Sushi Restaurant
 
-## 1. Backend/Prisma
+A full-stack sushi restaurant website where customers can browse menu categories, build an order, and submit it for a table. The frontend is built with React and Vite, while the backend is an Express API backed by PostgreSQL and Prisma.
 
-### Crie o arquivo .env com as variáveis de ambiente dentro da pasta prisma:
+## Features
 
-```bash
-DATABASE_URL="postgresql://SEU_USUARIO:SUA_SENHA@localhost:5432/sushi_db?schema=public"
+- Restaurant pages for the home page, about, menu, contact, and stories
+- Menu categories and products loaded from the backend
+- Order form for a customer's name and table number
+- Order items, quantities, and totals
+- REST API for categories, products, and orders
+
+## Tech Stack
+
+- Frontend: React, Vite, React Router, Axios, and Bootstrap
+- Backend: Node.js and Express
+- Database: PostgreSQL with Prisma ORM
+
+## Requirements
+
+- Node.js 20 or newer
+- npm
+- PostgreSQL
+
+## Getting Started
+
+Run the backend and frontend in separate terminals.
+
+### 1. Configure the database
+
+Create a PostgreSQL database for the project, for example `sushi_db`. In the `backend` directory, create a `.env` file with your database connection string:
+
+```env
+DATABASE_URL="postgresql://YOUR_USER:YOUR_PASSWORD@localhost:5432/sushi_db?schema=public"
 PORT=3000
 ```
-- troque ```SEU_USUARIO``` e ```SUA_SENHA``` pelas credenciais de acesso ao banco de dados.
 
-Navegue até a pasta backend:
+Replace `YOUR_USER` and `YOUR_PASSWORD` with your PostgreSQL credentials.
 
-```bash
+### 2. Install dependencies and set up the backend
+
+From the `sushi-restaurant-js` directory:
+
+```powershell
 cd backend
-```
-
-Instale as dependências:
-
-```bash
 npm install
-```
-
-Gere as configurações do Prisma:
-```bash
 npx prisma migrate dev
-```
-E:
-
-```bash
 npx prisma generate
 ```
 
-Inicie o backend:
+Start the API from the same directory. Node.js 20 reads the backend `.env` file with `--env-file`:
 
-```bash
-node src/app.js
+```powershell
+node --env-file=.env src/app.js
 ```
 
-### 2. Adicionar Dados no Banco de Dados
+The API listens on `http://localhost:3000` by default.
 
-Para adicionar os dados no banco, use o Postman com as seguintes configurações:
+### 3. Install dependencies and start the frontend
 
-#### 2.1 Adicionar Categorias
+Open a second terminal and, from the `sushi-restaurant-js` directory, run:
 
-Selecione o método POST e use a URL:
-
-```bash
-http://localhost:3000/categories?Content-Type=application/json
+```powershell
+cd frontend
+npm install
+npm run dev
 ```
 
-No body, selecione a opção raw e adicione uma categoria por vez:
+Open the local URL printed by Vite, usually `http://localhost:5173`. The Vite development server proxies frontend requests from `/api` to the backend at `http://localhost:3000`.
+
+## Populate the Menu
+
+The database starts without categories or products. Create categories first, then use their generated IDs when creating products. You can send these requests with an API client such as Postman.
+
+Create a category:
+
+```http
+POST http://localhost:3000/categories
+Content-Type: application/json
+```
 
 ```json
-{ "name": "Pratos" }
+{
+  "name": "Main dishes"
+}
 ```
 
-```json
-{ "name": "Bebidas" }
+Create products (the endpoint expects an array). Replace `categoryId` below with the ID returned when creating the category:
+
+```http
+POST http://localhost:3000/products
+Content-Type: application/json
 ```
-
-```json
-{ "name": "Sobremesas" }
-```
-
-```json
-{ "name": "Chás" }
-```
-
-#### 2.2 Adicionar Produtos
-
-Selecione o método POST e use a URL:
-
-```bash
-http://localhost:3000/products?Content-Type=application/json
-```
-
-No body, selecione a opção raw e cole os dados dos produtos no formato JSON:
 
 ```json
 [
   {
-    "name": "Ramen – Naruto",
-    "description": "Shoyu ramen com fatias de carne de porco, ovo cozido e cebolinha.",
-    "price": 26,
-    "categoryId": 1
-  },
-  {
-    "name": "Katsudon – Yuri!!! on Ice",
-    "description": "Arroz coberto com costeleta de porco empanada, cozida com ovo e molho shoyu adocicado.",
-    "price": 27,
-    "categoryId": 1
-  },
-  {
-    "name": "Omurice – Shokugeki no Soma",
-    "description": "Arroz frito envolto por uma omelete macia e coberto com ketchup.",
-    "price": 18,
-    "categoryId": 1
-  },
-  {
-    "name": "Nikuman – Kiki’s Delivery Service",
-    "description": "Pão cozido no vapor recheado com carne de porco e temperos.",
-    "price": 6,
-    "categoryId": 1
-  },
-  {
-    "name": "Takoyaki – My Hero Academia",
-    "description": "Bolinha de massa recheada com pedaços de polvo e cobertas com molho takoyaki, maionese e flocos de peixe seco.",
-    "price": 4,
-    "categoryId": 1
-  },
-  {
-    "name": "Sakê",
-    "description": "Bebida alcoólica fermentada à base de arroz.",
-    "price": 30,
-    "categoryId": 2
-  },
-  {
-    "name": "Shochu",
-    "description": "Destilado japonês feito de cevada, batata-doce ou arroz.",
-    "price": 220,
-    "categoryId": 2
-  },
-  {
-    "name": "Ramune",
-    "description": "Refrigerante gaseificado com garrafa de bolinha de vidro.",
-    "price": 31,
-    "categoryId": 2
-  },
-  {
-    "name": "Calpis",
-    "description": "Bebida láctea levemente adocicada e refrescante.",
-    "price": 18,
-    "categoryId": 2
-  },
-  {
-    "name": "Amazake",
-    "description": "Bebida doce e quente feita de arroz fermentado.",
-    "price": 15,
-    "categoryId": 2
-  },
-  {
-    "name": "Mochi",
-    "description": "Bolinho de arroz glutinoso recheado com doce de feijão (anko) ou sorvete.",
-    "price": 8,
-    "categoryId": 3
-  },
-  {
-    "name": "Dorayaki",
-    "description": "Panqueca recheada com pasta de feijão doce.",
-    "price": 25,
-    "categoryId": 3
-  },
-  {
-    "name": "Taiyaki",
-    "description": "Bolinho em formato de peixe, recheado com anko, creme ou chocolate.",
-    "price": 15,
-    "categoryId": 3
-  },
-  {
-    "name": "Dango",
-    "description": "Bolinhas de massa de arroz servidas no espeto.",
+    "name": "Salmon sushi",
+    "description": "Fresh salmon served over seasoned rice.",
     "price": 12,
-    "categoryId": 3
-  },
-  {
-    "name": "Matcha Parfait",
-    "description": "Sobremesa em camadas com sorvete de chá-verde, feijão doce, frutas e biscoitos.",
-    "price": 20,
-    "categoryId": 3
-  },
-  {
-    "name": "Yokan",
-    "description": "Doce de feijão com ágar-ágar e açúcar.",
-    "price": 5,
-    "categoryId": 3
-  },
-  {
-    "name": "Matcha",
-    "description": "Chá-verde em pó muito utilizado na cerimônia do chá.",
-    "price": 7,
-    "categoryId": 4
-  },
-  {
-    "name": "Sencha",
-    "description": "Chá-verde mais comum no Japão, com sabor equilibrado.",
-    "price": 5,
-    "categoryId": 4
-  },
-  {
-    "name": "Hojicha",
-    "description": "Chá-verde torrado, com sabor defumado e menos cafeína.",
-    "price": 6,
-    "categoryId": 4
-  },
-  {
-    "name": "Genmaicha",
-    "description": "Chá-verde misturado com arroz torrado, conferindo um sabor levemente amanteigado.",
-    "price": 5,
-    "categoryId": 4
-  },
-  {
-    "name": "Kombucha",
-    "description": "Chá feito de algas marinhas kombu.",
-    "price": 6,
-    "categoryId": 4
+    "categoryId": 1
   }
 ]
 ```
 
-## 2. Frontend/React
+## API Endpoints
 
-### Navegue até a pasta frontend:
+| Method | Endpoint | Description |
+| --- | --- | --- |
+| `GET` | `/categories` | List menu categories |
+| `POST` | `/categories` | Create a category |
+| `GET` | `/products?category=NAME` | List products in a category |
+| `POST` | `/products` | Create products from a JSON array |
+| `GET` | `/orders` | List orders |
+| `POST` | `/orders` | Create an order |
 
-```bash
-cd frontend
+## Useful Frontend Commands
+
+Run these from the `frontend` directory:
+
+```powershell
+npm run lint
+npm run build
+npm run preview
 ```
 
-Instale as dependências:
-
-```bash
-npm install
-```
-
-Inicie o Frontend:
-
-```bash
-node npm run dev
-```
+`npm run preview` serves the production build locally; run `npm run build` first.
