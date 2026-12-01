@@ -1,46 +1,46 @@
-# Repositório do Programa Capacita - Trilha FullStack  
+# Capacita Program Repository - FullStack Track  
 
-🚀 **Bem-vindo ao meu repositório de projetos do Programa Capacita!**  
-Aqui estão os projetos desenvolvidos durante a trilha **FullStack**, onde aprimorei minhas habilidades em desenvolvimento web, desde o front-end até o back-end.  
+🚀 **Welcome to my Capacita Program project repository!**  
+Here you'll find the projects developed during the **FullStack** track, where I improved my web development skills, from front end to back end.  
 
 
 ---
 
-## 📝 **Como Utilizar Este Repositório**  
+## 📝 **How to Use This Repository**  
 
-1. **Clone o repositório:**  
+1. **Clone the repository:**  
    ```bash  
    git clone https://github.com/seu-usuario/programa-capacita-fullstack.git  
    ```  
 
-2. **Acesse um projeto específico:**  
+2. **Open a specific project:**  
    ```bash  
    cd programa-capacita-fullstack/frontend/projeto-1  
    ```  
 
-3. **Siga as instruções do `README.md` de cada projeto** para configurar e executar.  
+3. **Follow each project's `README.md` instructions** to set it up and run it.  
 
 ---
 
-## 📜 **Licença**  
+## 📜 **License**  
 
-Este repositório é para fins educacionais. Código aberto sob [MIT License](LICENSE).  
-
----
-
-
-Este repositório é para fins educacionais. Todo o código é disponibilizado sob a licença MIT - veja o arquivo [LICENSE](LICENSE) para mais detalhes.
+This repository is for educational purposes. The code is open source under the [MIT License](LICENSE).  
 
 ---
 
-**👨‍💻 Autor**: Francisco Wesley Pereira Mesquita  
-**📧 Contato**: wesleymsqt@alu.ufc.br  
+
+This repository is for educational purposes. All code is made available under the MIT License — see the [LICENSE](LICENSE) file for details.
+
+---
+
+**👨‍💻 Author**: Francisco Wesley Pereira Mesquita  
+**📧 Contact**: wesleymsqt@alu.ufc.br  
 **🔗 GitHub**: [github.com/wesleymsqt](https://github.com/wesleymsqt)  
 
 ---
 
-🌟 **Feedback e contribuições são bem-vindos!**  
+🌟 **Feedback and contributions are welcome!**  
 
 ---  
 
-✨ **Obrigado por visitar!** ✨
+✨ **Thanks for stopping by!** ✨
